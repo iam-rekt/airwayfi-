@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { Space_Grotesk, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Airway | Synthetic Real World Assets",
+  description: "Ai Driven Synthetic RWA Tokens. Stocks, Commodities, Anything.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="dark">
+      <body
+        className={`${spaceGrotesk.variable} ${geistMono.variable} antialiased bg-[#050505] text-white font-sans`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
